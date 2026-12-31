@@ -1,5 +1,5 @@
 // Luna al punto: apre anche senza rete e ricorda le zone di mappa gia' guardate
-const APP='luna-app-2',MAPS='luna-mappe-1',MAX=600,HOST=/arcgisonline\.com|opentopomap\.org|tiles\.openfreemap\.org/;
+const APP='luna-app-3',MAPS='luna-mappe-1',MAX=600,HOST=/arcgisonline\.com|opentopomap\.org|tiles\.openfreemap\.org/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(['./','icon.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('luna-')&&k!==APP&&k!==MAPS)await caches.delete(k);await clients.claim()})()));
 const trim=async c=>{const k=await c.keys();for(let i=0;i<k.length-MAX;i++)await c.delete(k[i])};
